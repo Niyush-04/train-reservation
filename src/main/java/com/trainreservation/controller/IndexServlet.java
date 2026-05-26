@@ -31,6 +31,11 @@ public class IndexServlet extends HttpServlet {
         String toStation = request.getParameter("toStation");
         String journeyDate = request.getParameter("journeyDate");
 
+        System.out.println("FROM = >" + fromStation + "<");
+        System.out.println("TO   = >" + toStation + "<");
+        System.out.println("DATE = >" + journeyDate + "<");
+
+
         //Using by default date bcs of limited database.
         List<Train> trains = trainDao.searchTrains(fromStation, toStation, "2024-07-01");
 

@@ -16,27 +16,26 @@ public class TrainDAO {
         List<Train> trains = new ArrayList<>();
 
         String query = "SELECT " +
-                     "    T.train_no, " +
-                     "    T.train_name, " +
-                     "    S1.station_name AS from_station, " +
-                     "    R1.arrival_time AS departure_time, " +
-                     "    S2.station_name AS to_station, " +
-                     "    R2.arrival_time AS arrival_time, " +
-                     "    S.seats_available, " +
-                     "    S.travel_date, " +
-                     "    (T.basic_fare + ABS(R2.position - R1.position) * 10) AS fare " +
-                     "FROM Trains T " +
-                     "JOIN Routes R1 ON T.train_no = R1.train_no " +
-                     "JOIN Routes R2 ON T.train_no = R2.train_no " +
-                     "JOIN Stations S1 ON R1.station_id = S1.station_id " +
-                     "JOIN Stations S2 ON R2.station_id = S2.station_id " +
-                     "JOIN Seats S ON T.train_no = S.train_no " +
-                     "WHERE S1.station_name = ? " +
-                     "AND S2.station_name = ? " +
-                     "AND S.travel_date = ? " +
-                     "AND R1.arrival_time < R2.arrival_time " +
-                     "ORDER BY R1.arrival_time";
-
+                "T.train_no, " +
+                "T.train_name, " +
+                "S1.station_name AS from_station, " +
+                "R1.arrival_time AS departure_time, " +
+                "S2.station_name AS to_station, " +
+                "R2.arrival_time AS arrival_time, " +
+                "S.seats_available, " +
+                "S.travel_date, " +
+                "(100 + ABS(R2.position - R1.position) * 10) AS fare " +
+                "FROM trains T " +
+                "JOIN routes R1 ON T.train_no = R1.train_no " +
+                "JOIN routes R2 ON T.train_no = R2.train_no " +
+                "JOIN stations S1 ON R1.station_id = S1.station_id " +
+                "JOIN stations S2 ON R2.station_id = S2.station_id " +
+                "JOIN seats S ON T.train_no = S.train_no " +
+                "WHERE S1.station_name = ? " +
+                "AND S2.station_name = ? " +
+                "AND S.travel_date = ? " +
+                "AND R1.position < R2.position " +
+                "ORDER BY R1.arrival_time";
 
         try (Connection con = DBConnection.getConnection(); PreparedStatement pstmt = con.prepareStatement(query)) {
             pstmt.setString(1, fromStation);
