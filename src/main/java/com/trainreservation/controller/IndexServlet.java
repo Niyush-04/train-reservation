@@ -36,8 +36,7 @@ public class IndexServlet extends HttpServlet {
         System.out.println("DATE = >" + journeyDate + "<");
 
 
-        //Using by default date bcs of limited database.
-        List<Train> trains = trainDao.searchTrains(fromStation, toStation, "2024-07-01");
+        List<Train> trains = trainDao.searchTrains(fromStation, toStation, journeyDate);
 
         request.setAttribute("fromStation", fromStation);
         request.setAttribute("toStation", toStation);

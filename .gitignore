@@ -1,3 +1,9 @@
 /build/
 /target/
-.vscode
+.vscode/
+*.class
+*.jar
+*.war
+
+# Docker
+db_data/
