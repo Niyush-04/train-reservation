@@ -1,65 +1,44 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>TrainGo - Login</title>
-    <link rel="stylesheet" href="./css/styles.css" />
-  </head>
-  <body>
-    <div class="background-section">
-      <header>
-        <div class="logo">
-            <h2>TrainGo</h2>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrainGo - Sign In</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/styles.css">
+</head>
+<body>
+    <div class="page-center">
+        <div class="card auth-card">
+            <h2>Welcome back</h2>
+            <p class="auth-subtitle">Sign in to your TrainGo account</p>
+
+            <% if(request.getAttribute("errorMessage") != null) { %>
+            <div class="msg-error"><%= request.getAttribute("errorMessage") %></div>
+            <% } %>
+            <% if(request.getAttribute("successMessage") != null) { %>
+            <div class="msg-success"><%= request.getAttribute("successMessage") %></div>
+            <% } %>
+
+            <form action="login" method="post">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" class="form-input" id="username" name="username" placeholder="Enter your username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" class="form-input" id="password" name="password" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full btn-lg">Sign In</button>
+                <div class="form-footer">
+                    <p>Don't have an account? <a href="signup.jsp">Create one</a></p>
+                    <p><a href="index.jsp">&larr; Back to Home</a></p>
+                </div>
+            </form>
         </div>
-        <nav>
-          <ul class="navigation-menu">
-            <li><a href="index.jsp">Home</a></li>
-            <li><a href="#">Search</a></li>
-            <li><a href="signup.jsp">Register</a></li>
-            <li><a href="login.jsp">Sign In</a></li>
-          </ul>
-        </nav>
-      </header>
-      <div class="search-container">
-        <h2>Login</h2>
-
-        <% if(request.getAttribute("errorMessage") != null) { %>
-        <div class="error-message">
-          <%= request.getAttribute("errorMessage") %>
-        </div>
-        <% } %> <% if(request.getAttribute("successMessage") != null) { %>
-        <div class="success-message">
-          <%= request.getAttribute("successMessage") %>
-        </div>
-        <% } %>
-
-        <form action="login" method="post" class="search-form">
-          <div class="form-group">
-            <label for="username">Username</label>
-            <input
-              type="text"
-              id="username"
-              name="username"
-              placeholder="Enter Username"
-              required
-            />
-          </div>
-
-          <div class="form-group">
-            <label for="password">Password</label>
-            <input type="password" id="password" name="password" required placeholder="Enter Password" />
-          </div>
-
-          <div class="form-group submit-group">
-            <button type="submit" class="search-button">Login</button>
-          </div>
-
-          <div class="form-footer">
-            <p>Don't have an account? <a href="signup">Sign Up</a></p>
-          </div>
-        </form>
-      </div>
     </div>
-  </body>
+</body>
 </html>
